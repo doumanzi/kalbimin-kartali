@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1b1630" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%85%3C/text%3E%3C/svg%3E" />
+  <title>Kalbimin Kartalı: Taha ♥ Hilal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <canvas id="game-canvas" aria-label="Kalbimin Kartalı: Taha ve Hilal Oyunu"></canvas>
+
+    <!-- Top HUD -->
+    <header id="hud" class="hidden">
+      <div class="hud-left">
+        <div class="hud-pill hearts-pill" id="hud-hearts" title="Canlar"></div>
+        <div class="hud-pill leader-pill" id="hud-leader">
+          <span class="leader-dot" id="leader-dot"></span>
+          <span id="leader-name">Taha Önde</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="chapter-mini" id="hud-chapter-title">Bölüm 1: Beşiktaş Kafe Akşamı</div>
+        <div class="progress-track" title="Bölüm İlerlemesi">
+          <div class="progress-fill" id="hud-progress-fill"></div>
+          <span class="progress-icon">🏮</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-pill score-pill">
+          <span class="score-label">PUAN</span>
+          <span id="hud-score">0</span>
+          <span id="hud-combo" class="combo-badge hidden">x2</span>
+        </div>
+        <div class="hud-pill love-pill" title="Aşk Bağı Barı">
+          <span class="love-heart">♥</span>
+          <div class="love-track">
+            <div class="love-fill" id="hud-love-fill"></div>
+          </div>
+        </div>
+        <button id="btn-mute" class="icon-btn" aria-label="Sesi Aç veya Kapat" title="Ses">🔊</button>
+        <button id="btn-menu" class="icon-btn" aria-label="Ana Menü" title="Menü">☰</button>
+      </div>
+    </header>
+
+    <!-- Chapter Banner Toast -->
+    <div id="chapter-banner" class="chapter-banner hidden">
+      <span id="chapter-banner-text"></span>
+    </div>
+
+    <!-- İrem In-Game Bestie Speech Toast (Non-blocking!) -->
+    <aside id="irem-toast" class="irem-toast hidden" aria-live="polite">
+      <div class="irem-toast-avatar">
+        <img src="assets/portraits/irem.png" alt="İrem" onerror="this.style.display='none'; this.parentElement.classList.add('fallback-irem');" />
+        <span class="fallback-emoji">👓☕</span>
+      </div>
+      <div class="irem-toast-body">
+        <div class="irem-toast-name">İrem <span class="bestie-tag">Taha'nın En Yakın Arkadaşı</span></div>
+        <p id="irem-toast-text">"Benim en yakın arkadaşım Taha, Hilal değil!"</p>
+      </div>
+    </aside>
+
+    <!-- Story Dialogue Modal -->
+    <section id="dialogue-overlay" class="overlay hidden" role="dialog" aria-modal="true">
+      <div class="dialogue-card">
+        <div class="dialogue-portrait-wrap" id="dialogue-portrait-wrap">
+          <img id="dialogue-portrait" src="" alt="Karakter Portresi" />
+          <span class="fallback-emoji" id="dialogue-fallback-emoji">🦅</span>
+        </div>
+        <div class="dialogue-content">
+          <div class="dialogue-header">
+            <h3 id="dialogue-speaker">Taha</h3>
+            <span class="dialogue-role" id="dialogue-role">Beşiktaş'ın Kartalı</span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div class="dialogue-footer">
+            <span class="dialogue-hint">Devam için dokun veya Boşluk</span>
+            <button id="btn-dialogue-next" class="btn-primary btn-sm">Devam Et ▸</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Title Screen Overlay -->
+    <section id="title-overlay" class="overlay">
+      <div class="modal-card title-card">
+        <div class="title-badge">İSTANBUL RANDEVU MACERASI • 3 BÖLÜM</div>
+        <h1 class="game-title">
+          Kalbimin Kartalı
+          <span class="title-sub">Taha <span class="heart-pulse">♥</span> Hilal</span>
+        </h1>
+        <p class="title-tagline">
+          Beşiktaş'tan Nar Bahçesi'ne, oradan Boğaz yıldızlarına el ele koşun!
+          İrem de kahvelerle yolda — ama unutmayın: <em>"Benim en yakın arkadaşım Taha, Hilal değil!"</em>
+        </p>
+
+        <div class="cast-row">
+          <div class="cast-chip taha-chip">
+            <div class="cast-avatar"><img src="assets/portraits/taha.png" alt="Taha" onerror="this.style.display='none'" /><span>🦅</span></div>
+            <div class="cast-info">
+              <strong>Taha</strong>
+              <small>Kartal Atılışı (ATIL)</small>
+            </div>
+          </div>
+          <div class="cast-chip hilal-chip">
+            <div class="cast-avatar"><img src="assets/portraits/hilal.png" alt="Hilal" onerror="this.style.display='none'" /><span>🌹</span></div>
+            <div class="cast-info">
+              <strong>Hilal</strong>
+              <small>Çift Zıpla &amp; Süzül</small>
+            </div>
+          </div>
+          <div class="cast-chip irem-chip">
+            <div class="cast-avatar"><img src="assets/portraits/irem.png" alt="İrem" onerror="this.style.display='none'" /><span>☕</span></div>
+            <div class="cast-info">
+              <strong>İrem</strong>
+              <small>Kanka Desteği!</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-actions">
+          <button id="btn-start-game" class="btn-primary btn-lg">Maceraya Başla ♥</button>
+          <div class="best-score-line">En Yüksek Skor: <strong id="title-best-score">0</strong></div>
+        </div>
+
+        <div class="chapter-select-row">
+          <button class="chapter-btn" data-chapter="0">1. Beşiktaş Kafe</button>
+          <button class="chapter-btn" data-chapter="1">2. Nar Bahçesi</button>
+          <button class="chapter-btn" data-chapter="2">3. Boğaz Yıldızları</button>
+        </div>
+
+        <div class="controls-strip">
+          <span><strong>Klavye:</strong> ←→/AD Hareket • Space Zıpla • E/Shift Değiştir • X/K Kartal Atılışı • Q/I İrem • F Aşk Kombosu</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter Clear Overlay -->
+    <section id="clear-overlay" class="overlay hidden">
+      <div class="modal-card clear-card">
+        <div class="title-badge">BÖLÜM TAMAMLANDI ✨</div>
+        <h2 id="clear-title">Bölüm 1 Tamamlandı!</h2>
+        <div class="stars-row" id="clear-stars">★★★</div>
+        <div class="stats-grid">
+          <div class="stat-box"><span>Bölüm Puanı</span><strong id="clear-chapter-score">0</strong></div>
+          <div class="stat-box"><span>Toplam Puan</span><strong id="clear-total-score">0</strong></div>
+        </div>
+        <button id="btn-next-chapter" class="btn-primary btn-lg">Sonraki Bölüme Geç ▸</button>
+      </div>
+    </section>
+
+    <!-- Ending Celebration Overlay -->
+    <section id="ending-overlay" class="overlay hidden">
+      <div class="modal-card ending-card">
+        <div class="title-badge">BOĞAZ FİNALİ • SONSUZ AŞK ♥</div>
+        <h2>Taha ♥ Hilal: Mükemmel Gece!</h2>
+        <div class="ending-portraits">
+          <div class="ending-avatar"><img src="assets/portraits/taha.png" alt="Taha" onerror="this.style.display='none'" /><span>🦅</span></div>
+          <div class="ending-heart">♥</div>
+          <div class="ending-avatar"><img src="assets/portraits/hilal.png" alt="Hilal" onerror="this.style.display='none'" /><span>🌹</span></div>
+        </div>
+        <div class="ending-irem-quote">
+          <img src="assets/portraits/irem.png" alt="İrem" onerror="this.style.display='none'" />
+          <div>
+            <strong>İrem'in Final Notu:</strong>
+            <p>"Çok tatlısınız ama kayıtlara geçsin: Benim en yakın arkadaşım Taha, Hilal değil! ☕😎"</p>
+          </div>
+        </div>
+        <div class="stars-row" id="ending-stars">★★★</div>
+        <div class="stats-grid">
+          <div class="stat-box"><span>Final Puanı</span><strong id="ending-score">0</strong></div>
+          <div class="stat-box"><span>En Yüksek Skor</span><strong id="ending-best">0</strong></div>
+        </div>
+        <div class="ending-actions">
+          <button id="btn-replay-all" class="btn-primary">Baştan Oyna ♥</button>
+          <button id="btn-ending-menu" class="btn-secondary">Bölüm Seç</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Overlay -->
+    <section id="gameover-overlay" class="overlay hidden">
+      <div class="modal-card gameover-card">
+        <div class="title-badge">MARTILAR ÇOK YARAMAZ! 🕊️</div>
+        <h2>Küçük Bir Kahve Molası!</h2>
+        <p>Taha ve Hilal pes etmez — İrem taze kahveyi demledi bile!</p>
+        <div class="stats-grid">
+          <div class="stat-box"><span>Puan</span><strong id="gameover-score">0</strong></div>
+          <div class="stat-box"><span>En Yüksek</span><strong id="gameover-best">0</strong></div>
+        </div>
+        <div class="ending-actions">
+          <button id="btn-retry-chapter" class="btn-primary">Tekrar Dene ↻</button>
+          <button id="btn-gameover-menu" class="btn-secondary">Ana Menü</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile-Friendly On-Screen Touch Controls -->
+    <nav id="touch-controls" class="touch-controls hidden" aria-label="Dokunmatik Kontroller">
+      <div class="touch-left">
+        <button id="ctrl-left" class="tbtn dpad-btn" aria-label="Sola Git">◀</button>
+        <button id="ctrl-right" class="tbtn dpad-btn" aria-label="Sağa Git">▶</button>
+      </div>
+
+      <div class="touch-right">
+        <div class="touch-row-top">
+          <button id="ctrl-love" class="tbtn special-btn love-btn hidden" aria-label="Aşk Kombosu">
+            <span>♥</span><small>AŞK KOMBOSU</small>
+          </button>
+          <button id="ctrl-irem" class="tbtn special-btn irem-btn" aria-label="İrem'i Çağır">
+            <span>☕</span><small id="irem-cd-label">İREM'İ ÇAĞIR</small>
+          </button>
+          <button id="ctrl-swap" class="tbtn swap-btn" aria-label="Lideri Değiştir">
+            <span>⇄</span><small>DEĞİŞTİR</small>
+          </button>
+        </div>
+        <div class="touch-row-bottom">
+          <button id="ctrl-action" class="tbtn action-btn" aria-label="Özel Hareket">
+            <span id="action-icon">🦅</span><small id="action-label">ATIL</small>
+          </button>
+          <button id="ctrl-jump" class="tbtn jump-btn" aria-label="Zıpla">
+            <span>▲</span><small>ZIPLA</small>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

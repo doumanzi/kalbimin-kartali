@@ -1,0 +1,214 @@
+{
+  "game": "Kalbimin Kartalı: Taha ♥ Hilal",
+  "version": "1.0.0",
+  "sprites": {
+    "taha": {
+      "path": "assets/sprites/taha_sheet.png",
+      "width": 1024,
+      "height": 512,
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "facing": "right",
+      "animations": {
+        "run": {
+          "row": 0,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "idle": {
+          "row": 1,
+          "frames": [
+            0
+          ]
+        },
+        "jump": {
+          "row": 1,
+          "frames": [
+            1
+          ]
+        },
+        "dash": {
+          "row": 1,
+          "frames": [
+            2
+          ]
+        },
+        "celebrate": {
+          "row": 1,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "hilal": {
+      "path": "assets/sprites/hilal_sheet.png",
+      "width": 1024,
+      "height": 512,
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "facing": "right",
+      "animations": {
+        "run": {
+          "row": 0,
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "idle": {
+          "row": 1,
+          "frames": [
+            0
+          ]
+        },
+        "jump": {
+          "row": 1,
+          "frames": [
+            1
+          ]
+        },
+        "twirl": {
+          "row": 1,
+          "frames": [
+            2
+          ]
+        },
+        "celebrate": {
+          "row": 1,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "irem": {
+      "path": "assets/sprites/irem_sheet.png",
+      "width": 1024,
+      "height": 256,
+      "cols": 4,
+      "rows": 1,
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "footY": 235,
+      "animations": {
+        "idle": {
+          "row": 0,
+          "frames": [
+            0
+          ]
+        },
+        "wave": {
+          "row": 0,
+          "frames": [
+            1
+          ]
+        },
+        "coffeeToss": {
+          "row": 0,
+          "frames": [
+            2
+          ]
+        },
+        "sassy": {
+          "row": 0,
+          "frames": [
+            3
+          ]
+        }
+      }
+    },
+    "props": {
+      "path": "assets/sprites/props_sheet.png",
+      "width": 512,
+      "height": 256,
+      "cols": 4,
+      "rows": 2,
+      "cellWidth": 128,
+      "cellHeight": 128,
+      "items": {
+        "coffee": {
+          "row": 0,
+          "col": 0
+        },
+        "rose": {
+          "row": 0,
+          "col": 1
+        },
+        "heart": {
+          "row": 0,
+          "col": 2
+        },
+        "eagleBadge": {
+          "row": 0,
+          "col": 3
+        },
+        "seagull": {
+          "row": 1,
+          "col": 0
+        },
+        "spilledCoffee": {
+          "row": 1,
+          "col": 1
+        },
+        "cafeTable": {
+          "row": 1,
+          "col": 2
+        },
+        "lanternArch": {
+          "row": 1,
+          "col": 3
+        }
+      }
+    }
+  },
+  "portraits": {
+    "taha": {
+      "path": "assets/portraits/taha.png",
+      "width": 256,
+      "height": 256
+    },
+    "hilal": {
+      "path": "assets/portraits/hilal.png",
+      "width": 256,
+      "height": 256
+    },
+    "irem": {
+      "path": "assets/portraits/irem.png",
+      "width": 256,
+      "height": 256
+    }
+  },
+  "backgrounds": {
+    "ch1_besiktas": {
+      "path": "assets/bg/ch1_besiktas.png",
+      "width": 1600,
+      "height": 900,
+      "groundRatio": 0.78
+    },
+    "ch2_garden": {
+      "path": "assets/bg/ch2_garden.png",
+      "width": 1600,
+      "height": 900,
+      "groundRatio": 0.78
+    },
+    "ch3_bosphorus": {
+      "path": "assets/bg/ch3_bosphorus.png",
+      "width": 1600,
+      "height": 900,
+      "groundRatio": 0.78
+    }
+  }
+}
